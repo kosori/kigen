@@ -5,7 +5,7 @@ This CLI has only one command: `init`. In an interactive terminal it prompts for
 
 ## Stack
 
-- [Node.js](https://nodejs.org/) 24.11+ - Runtime, `util.styleText` for colors
+- [Node.js](https://nodejs.org/) 26.15+ - Runtime, `util.styleText` for colors
 - [Bun](https://bun.sh/) - Package Manager
 - [Clack](https://github.com/bombshell-dev/clack) - CLI Prompts
 - [Commander](https://github.com/tj/commander.js) - CLI Framework
@@ -17,8 +17,8 @@ This CLI has only one command: `init`. In an interactive terminal it prompts for
 
 ## Requirements
 
-- Node.js `>=24.11.0`
-- Bun `1.4.3`
+- Node.js `>=26.15.0`
+- Bun `1.4.5`
 
 ### TypeScript 7
 

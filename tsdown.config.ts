@@ -9,5 +9,5 @@ export default defineConfig({
 	minify: true,
 	outDir: 'dist',
 	sourcemap: true,
-	target: 'node24',
+	target: 'node26',
 });
