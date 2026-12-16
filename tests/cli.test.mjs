@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const builtBin = path.join(root, 'dist', 'index.js');
 const srcEntry = path.join(root, 'src', 'index.ts');
+const localTsx = path.join(root, 'node_modules', '.bin', 'tsx');
 
 /**
  * Run the built CLI and capture output without throwing on non-zero exit.
@@ -50,7 +51,7 @@ function source(...args) {
 		typeof last === 'object' && last !== null && 'stdin' in last
 			? args.pop().stdin
 			: undefined;
-	const result = spawnSync('bunx', ['tsx', srcEntry, ...args], {
+	const result = spawnSync(localTsx, [srcEntry, ...args], {
 		cwd: root,
 		encoding: 'utf8',
 		input: stdin,
@@ -84,10 +85,10 @@ Options:
   -h, --help         display help for command
 `;
 
-const projectNamedPattern = /Your project is named/;
-const myAppPattern = /my-app/;
-const projectNamePromptPattern = /What is the name of your project\?/;
-const myProjectOutroPattern = /Your project is named my-project/;
+const projectNamedPattern = /Your project is named/u;
+const myAppPattern = /my-app/u;
+const projectNamePromptPattern = /What is the name of your project\?/u;
+const myProjectOutroPattern = /Your project is named my-project/u;
 
 describe('help', () => {
 	it('built --help exits 0 with exact baseline', () => {
@@ -152,9 +153,8 @@ describe('Init Command prompt default', () => {
 describe('validation', () => {
 	it('schema rejects a non-string Project Name', () => {
 		const result = spawnSync(
-			'bunx',
+			localTsx,
 			[
-				'tsx',
 				'-e',
 				"import { initOptionsSchema } from './src/commands/init/schema.ts'; try { initOptionsSchema.parse({ name: 42 }); process.exit(99); } catch { process.exit(0); }",
 			],
